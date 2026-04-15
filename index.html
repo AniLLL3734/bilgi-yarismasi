@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OYUNMABEDI Bilgi Maratonu</title>
+    <!-- Google Fonts: Outfit for modern, elite typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements for Glassmorphism Aesthetics -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <!-- Top Profile Bar (Persistent) -->
+    <div id="profile-bar" class="glass-panel">
+        <div class="profile-stat">
+            <i class="fa-solid fa-trophy"></i>
+            <span>Total Zeka Puanı: <strong id="total-score-display">0</strong></span>
+        </div>
+        <div class="profile-stat">
+            <i class="fa-solid fa-check-double"></i>
+            <span>Çözülen Soru: <strong id="total-solved-display">0</strong></span>
+        </div>
+        <div class="profile-stat">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Joker: <strong id="total-joker-display">0</strong></span>
+        </div>
+    </div>
+
+    <!-- Opening Screen -->
+    <section id="opening-screen" class="screen glass-panel active">
+        <div class="logo-container">
+            <h1 class="main-title">OYUNMABEDI</h1>
+            <p class="sub-title">oyunmabedi.netlify.app</p>
+        </div>
+        <p class="description">Genel kültür, tarih ve bilimin sınırlarında elit bir zeka maratonu.</p>
+        <button id="btn-start" class="btn-primary">
+            <span>Bilgini Sına</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </section>
+
+    <!-- Main Game Screen -->
+    <section id="game-screen" class="screen glass-panel hidden">
+        <div class="game-header">
+            <div class="current-score-capsule">
+                <i class="fa-solid fa-coins"></i> Puan: <span id="current-score">0</span>
+            </div>
+            <div id="difficulty-capsule" class="difficulty-capsule">
+                Zorluk: Kolay (🟢)
+            </div>
+        </div>
+
+        <div class="question-container">
+            <h2 id="question-text">Soru metni buraya gelecek...</h2>
+        </div>
+
+        <!-- Multiple Choice Container -->
+        <div id="options-container" class="options-grid hidden">
+            <!-- Buttons injected by JS -->
+        </div>
+
+        <!-- Input Container for Fill in Blank & Classical -->
+        <div id="input-container" class="input-area hidden">
+            <input type="text" id="answer-input" placeholder="Cevabınızı buraya yazın..." autocomplete="off">
+            <button id="btn-submit-answer" class="btn-secondary">Cevapla</button>
+        </div>
+        
+        <!-- Feedback Message Popup -->
+        <div id="feedback-message" class="feedback hidden"></div>
+
+        <div class="game-actions">
+            <button id="btn-walk-away" class="btn-warning">
+                <i class="fa-solid fa-sack-dollar"></i> Kazançla Çekil
+            </button>
+            <button id="btn-use-joker" class="btn-action">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Joker Kullan (<span id="current-joker-count">0</span>)
+            </button>
+        </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="game-over-screen" class="screen glass-panel hidden">
+        <div class="game-over-content">
+            <h2 id="game-over-title">Oyun Bitti!</h2>
+            <p id="game-over-message" class="game-over-msg">Maalesef yanlış cevap.</p>
+            <div class="stats-box">
+                <p>Kazanılan Puan: <strong id="session-score">0</strong></p>
+                <p>Bilinenn Soru: <strong id="session-solved">0</strong></p>
+            </div>
+            <button id="btn-restart" class="btn-primary">
+                <span>Tekrar Oyna</span>
+                <i class="fa-solid fa-rotate-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
